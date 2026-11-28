@@ -23,12 +23,13 @@
         <q-td class="weapon-table">
           <div>
             <div class="weapon-info bounded-line" data-max="1.6">
-              <span class="list-flow">
+              <span style="text-align: start;" class="list-flow">
                 <ClickableDamage :weapon="props.row as Weapon" :crit="false" :character="character" />
                 <template v-for="rune of (props.row as Weapon).runes?.filter(r => r.dice) ?? []" :key="rune.name">
                   <ClickableRune :rune="rune">
-                    &nbsp;+ {{ rune.toString() }}</ClickableRune>
+                    + {{ rune.toString() }}</ClickableRune>
                 </template>
+                <template v-if="(props.row as Weapon).extraDamage"> + {{ (props.row as Weapon).extraDamage }}</template>
               </span>
             </div>
           </div>
@@ -36,12 +37,14 @@
         <q-td class="weapon-table">
           <div>
             <div class="weapon-info bounded-line" :data-pass="2" data-max="1.6">
-              <span class="list-flow">
+              <span style="text-align: start;" class="list-flow">
                 <ClickableDamage :weapon="props.row as Weapon" :crit="true" :character="character" />
                 <template v-for="rune of (props.row as Weapon).runes?.filter(r => r.dice) ?? []" :key="rune.name">
                   <ClickableRune :rune="rune">
-                    &nbsp;+ {{ rune.double().toString() }}</ClickableRune>
+                    + {{ rune.double().toString() }}</ClickableRune>
                 </template>
+                <template v-if="(props.row as Weapon).extraDamage"> + 2&times;({{ (props.row as Weapon).extraDamage
+                  }})</template>
               </span>
             </div>
           </div>

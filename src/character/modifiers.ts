@@ -460,6 +460,9 @@ export function getAttackMods(
     level: character.level,
     proficiency: Math.max(attrEntry.proficiency, weaponGroup?.proficiency ?? 0),
     custom: CustomBonuses.combine(baseAttrEntry.custom, attrEntry.custom),
+    conditionals: [
+      ...new Set([...baseAttrEntry.conditionals, ...attrEntry.conditionals]),
+    ],
   };
 }
 

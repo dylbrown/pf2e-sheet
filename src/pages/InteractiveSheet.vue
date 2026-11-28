@@ -192,14 +192,8 @@
                 <ClickableAttribute :attribute="attr" :character="character" noBuffTint />
               </div>
               <div class="line">
-                <div class="underlined-roll" :class="(moddedAttr(attr) < character.attributes[attr].total
-                  ? 'de'
-                  : '') +
-                  (moddedAttr(attr) != character.attributes[attr].total
-                    ? 'buffed'
-                    : '')
-                  ">
-                  {{ Util.signed(moddedAttr(attr)) }}
+                <div class="underlined-roll">
+                  <ClickableAttributeValue :attribute="attr" :character="character" />
                 </div>
                 <div class="labello">Mod</div>
               </div>
@@ -398,6 +392,7 @@ import ProficiencyDisplay from '@/components/ProficiencyDisplay.vue';
 import { capitalize, computed, onMounted, ref, watch } from 'vue';
 import { QExpansionItem, QPopupProxy, QScrollArea } from 'quasar';
 import ClickableAttribute from '@/components/interactive/clickable/ClickableAttribute.vue';
+import ClickableAttributeValue from '@/components/interactive/clickable/ClickableAttributeValue.vue';
 import AbilitiesTable from '@/components/interactive/AbilitiesTable.vue';
 import PipCounter from '@/components/PipCounter.vue';
 import StatModsButton from '@/components/interactive/StatModsButton.vue';

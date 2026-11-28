@@ -267,6 +267,11 @@ export class CustomBonuses {
   }
 }
 
+export type Conditional = {
+  text: string;
+  source: string;
+};
+
 export type AttributeEntry = {
   total: number;
   score: Score;
@@ -274,6 +279,7 @@ export type AttributeEntry = {
   level: number;
   proficiency: Proficiency;
   custom: CustomBonuses;
+  conditionals: Conditional[];
 };
 
 export type Attributes = {
@@ -374,6 +380,8 @@ export class Weapon extends Item {
   readonly usage?: number;
   readonly potency: number;
   readonly striking: number;
+  readonly extraDamage: string;
+  readonly extraDamageFull: string;
   readonly runes: Rune[];
   readonly attribute: Attribute;
   readonly group: string;
@@ -390,6 +398,8 @@ export class Weapon extends Item {
     this.runes = w.runes ?? [];
     this.potency = w.potency ?? 0;
     this.striking = w.striking ?? 0;
+    this.extraDamage = w.extraDamage ?? '';
+    this.extraDamageFull = w.extraDamageFull ?? '';
     this.attribute = w.attribute ?? Attribute.UnarmedAttacks;
     this.group = w.group ?? '';
   }

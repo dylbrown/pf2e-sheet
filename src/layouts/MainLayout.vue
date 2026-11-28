@@ -59,6 +59,16 @@
       <q-card style="overflow-y: auto;" class="bg-info">
         <h6 style="text-align: center; margin: .5em 0 0 0;">Changelog</h6>
         <q-card-section style="padding: 8px 16px">
+          <b>27/11/26</b>
+          <ul style="margin: .5em 0;">
+            <li>Added support for <b>ATTACK_ROLLS_BONUS</b> and weapons with more attack bonus than their potency rune
+            </li>
+            <li>Added support for <b>Conditional Modifiers</b> to attributes</li>
+            <li>Fixed weapons not showing their extra damage</li>
+            <li>Fixed a bug with custom operations that add conditional modifiers</li>
+          </ul>
+        </q-card-section>
+        <q-card-section style="padding: 8px 16px">
           <b>18/11/26</b><br />
           Add Cursebound counter for Oracles
         </q-card-section>

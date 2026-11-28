@@ -6,14 +6,8 @@
           <ClickableAttribute :attribute="skill" :character="character" />
         </div>
         <div class="line">
-          <div class="underlined-roll" :class="(modifiedSkill(skill) < character.attributes[skill].total
-            ? 'de'
-            : '') +
-            (modifiedSkill(skill) != character.attributes[skill].total
-              ? 'buffed'
-              : '')
-            ">
-            {{ Util.signed(modifiedSkill(skill)) }}
+          <div class="underlined-roll">
+            <ClickableAttributeValue :attribute="skill" :character="character" />
           </div>
         </div>
         <ProficiencyDisplay :grid="false" :proficiency="character.attributes[skill].proficiency" />
@@ -23,14 +17,8 @@
           <ClickableAttribute :attribute="Attribute.LoreChecks" :lore="name" :character="character" />
         </div>
         <div class="line">
-          <div class="underlined-roll" :class="(modifiedLore(lore) < lore.total
-            ? 'de'
-            : '') +
-            (modifiedLore(lore) != lore.total
-              ? 'buffed'
-              : '')
-            ">
-            {{ Util.signed(modifiedLore(lore)) }}
+          <div class="underlined-roll">
+            <ClickableAttributeValue :lore="name" :attribute="Attribute.LoreChecks" :character="character" />
           </div>
         </div>
         <ProficiencyDisplay :grid="false" :proficiency="lore.proficiency" />
@@ -44,6 +32,7 @@
 
 <script setup lang="ts">
 import ClickableAttribute from '@/components/interactive/clickable/ClickableAttribute.vue';
+import ClickableAttributeValue from '@/components/interactive/clickable/ClickableAttributeValue.vue';
 import ProficiencyDisplay from '@/components/ProficiencyDisplay.vue';
 import type PCharacter from '@/character/character';
 import * as Util from '@/character/util';

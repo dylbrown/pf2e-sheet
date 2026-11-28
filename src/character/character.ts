@@ -90,6 +90,7 @@ export class Character {
         level: 0,
         proficiency: Proficiency.Untrained,
         custom: new CustomBonuses(),
+        conditionals: [],
       };
     });
     this.conditions = reactive({});
@@ -225,7 +226,9 @@ export class Character {
     );
     const nonSpellAttackRolls =
       data.content?.raw_data_dump?.bonuses?.NON_SPELL_ATTACK_ROLLS_BONUS ?? [];
-    for (const entry of nonSpellAttackRolls) {
+    const attackRolls =
+      data.content?.raw_data_dump?.bonuses?.ATTACK_ROLLS_BONUS ?? [];
+    for (const entry of [...nonSpellAttackRolls, ...attackRolls]) {
       this.attributes[Attribute.Attacks].custom.append(
         entry.type ?? '',
         parseInt(entry.value ?? '0'),
@@ -260,9 +263,6 @@ export class Character {
       ['ARMOR_GROUP_', ' Armors', this.combat.armor_groups],
       ['WEAPON_GROUP_', ' Weapons', this.combat.weapon_groups],
     ];
-    const LORES = 'SKILL_LORE_';
-    const ARMOR_GROUPS = 'ARMOR_GROUP_';
-    const WEAPON_GROUPS = 'WEAPON_GROUP_';
     for (const [a, e] of Object.entries(data.content?.proficiencies)) {
       for (const [prefix, suffix, storage] of GROUPS) {
         if (a.startsWith(prefix) && a.charAt(prefix.length) != '_') {
@@ -282,6 +282,7 @@ export class Character {
             ),
             level: entry.parts.level ?? 0,
             custom: new CustomBonuses(),
+            conditionals: entry.parts.breakdown.conditionals ?? [],
           };
         }
       }
@@ -313,6 +314,10 @@ export class Character {
           break;
         }
       }
+      const potency = Math.max(
+        entry.item.meta_data.runes.potency ?? 0,
+        entry.item.meta_data.attack_bonus ?? 0,
+      );
       b.partial = {
         name: entry.item.name,
         id: entry.item.id,
@@ -327,18 +332,20 @@ export class Character {
         source: Source.bank.get(entry.item.content_source_id),
         range: entry.item.meta_data.range ?? undefined,
         reload: entry.item.meta_data.reload ?? undefined,
-        potency: entry.item.meta_data.runes.potency ?? 0,
+        potency: potency,
         striking: entry.item.meta_data.runes.striking ?? 0,
+        extraDamage: entry.stats.damage.extra ?? '',
+        extraDamageFull: entry.item.meta_data.damage.extra ?? '',
         attribute: attribute,
         group: entry.item.meta_data.group,
       };
-      if (b.partial.striking == 10) {
+      if (b.partial.potency == 10) {
         // Weird mythic special case
         b.partial.potency = 4;
       }
       if (b.partial.striking == 10) {
         // Weird mythic special case
-        b.partial.potency = 4;
+        b.partial.striking = 4;
       }
       b.partial.damage = new DamageInstance(
         entry.stats.damage.bonus.total,
@@ -471,12 +478,13 @@ export class Character {
     for (const o of data.character?.custom_operations?.filter(
       (o: any) => o.type == 'addBonusToValue' && o.data?.variable == key,
     ) ?? []) {
-      this.attributes[attribute].custom.append(
-        o.data.type,
-        parseInt(o.data.value),
-        'Custom',
-      );
+      const value = parseInt(o.data.value);
+      if (!value) continue;
+      this.attributes[attribute].custom.append(o.data.type, value, 'Custom');
     }
+
+    this.attributes[attribute].conditionals =
+      proficiencies[key].parts?.breakdown.conditionals ?? [];
   }
 
   protected loadLegacy(data: any) {
@@ -582,6 +590,7 @@ export default class PCharacter extends Character {
           level: 0,
           score: Score.Intelligence,
           custom: new CustomBonuses(),
+          conditionals: [],
         };
       } else {
         this.attributes[
@@ -610,6 +619,7 @@ export default class PCharacter extends Character {
             score: Score.Intelligence,
             level: proficiency != Proficiency.Untrained ? this.level : 0,
             custom: new CustomBonuses(),
+            conditionals: [],
           };
         }
         continue;

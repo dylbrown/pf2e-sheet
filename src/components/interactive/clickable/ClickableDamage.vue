@@ -1,5 +1,5 @@
 <template>
-  <span class="display-inline">
+  <span class="display-inline" style="text-wrap: wrap;">
     <Clickable>
       <template #label>
         <template v-for="(instance, index) of modifiedDamage.getDamageInstances()" :key="instance.toString()">
@@ -28,6 +28,7 @@
       ${fatalTrait.name}` : '' }}{{ weapon.striking == 3 ? ' Major' : '' }}{{ weapon.striking == 2 ? ' Greater' : ''
       }}{{
         weapon.striking ? ' Striking' : '' }} weapon
+      <template v-if="weapon.extraDamageFull"><br />+{{ weapon.extraDamageFull }} extra</template>
       <template v-if="deadlyTrait">
         <br />{{ weapon.damage.dice }}{{ deadlyDie }} from {{ deadlyTrait.name }}
       </template>

@@ -742,8 +742,9 @@ div.action-label {
   font-size: 0.4em;
 }
 .list-flow {
-  display: flex;
-  flex-flow: row wrap;
+  display: block;
+  text-wrap: wrap;
+  text-align: end;
 }
 
 .underText {
