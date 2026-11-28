@@ -1,7 +1,7 @@
 <template>
   <Clickable :popup-class="popupClass" :disabled="!enabled">
     <template #label><span :class="noBuffTint ? '' : buffClass" style="position: relative;">{{ Util.signed(actualTotal)
-    }}<template v-if="enabled"><sup
+        }}<template v-if="enabled"><sup
             style="position: absolute; font-size: .75em; right: -.4em; top: -.4em;">*</sup></template></span></template>
     <span style="text-wrap: wrap; display: block; max-width: 25vw;">
       <ul style="margin: 0; padding-inline-start: 1.5em;">
@@ -13,7 +13,7 @@
   </Clickable>
 </template>
 <script setup lang="ts">
-import type PCharacter from '@/character/character';
+import { Character } from '@/character/character';
 import { Attribute, Proficiency, Score, Weapon } from '@/character/model';
 import { applyMods, calculateMods, getAttackMods, StatModType } from '@/character/modifiers';
 import * as Util from '@/character/util';
@@ -23,7 +23,7 @@ import Clickable from './Clickable.vue';
 const props = defineProps<{
   attribute: Attribute;
   lore?: string;
-  character: PCharacter;
+  character: Character;
   popupClass?: string;
   dc?: boolean;
   weapon?: Weapon;

@@ -99,9 +99,9 @@ export class Character {
 
   /* eslint-disable @typescript-eslint/no-explicit-any */
 
-  load(data: any, parent?: Character): Array<Promise<void>> {
+  load(data: any, dataAlt?: any, parent?: Character): Array<Promise<void>> {
     if (parent?.remaster) {
-      return this.loadRemaster(data, parent);
+      return this.loadRemaster(data, dataAlt, parent);
     }
     switch (data.version) {
       case 3:
@@ -115,7 +115,7 @@ export class Character {
   }
 
   protected context?: CharacterContext;
-  protected loadRemaster(data: any, parent?: Character) {
+  protected loadRemaster(data: any, dataAlt?: any, parent?: Character) {
     this.remaster = true;
     this.starfinder = parent
       ? parent.starfinder
@@ -450,7 +450,9 @@ export class Character {
     this.context.CLASS_DC = this.attributes[Attribute.ClassDC].total;
     this.abilities.loadRemaster(
       data.content.feats_features,
-      data.character?.operation_data?.selections ?? {},
+      data.character?.operation_data?.selections ??
+        dataAlt.operation_data?.selections ??
+        {},
       this.context,
     );
     return Array<Promise<void>>();
@@ -507,8 +509,8 @@ export default class PCharacter extends Character {
 
   /* eslint-disable @typescript-eslint/no-explicit-any */
 
-  protected override loadRemaster(data: any) {
-    super.loadRemaster(data);
+  protected override loadRemaster(data: any, dataAlt?: any) {
+    super.loadRemaster(data, dataAlt);
     if (!this.context) return [];
 
     // Ancestry & Heritage name
@@ -533,9 +535,10 @@ export default class PCharacter extends Character {
       this.abilities,
     );
 
+    let i = 0;
     for (const e of data.content.companions ?? []) {
       const c = new Character();
-      c.load(e, this);
+      c.load(e, data.character.companions.list[i++], this);
       this.companions.push(c);
     }
 

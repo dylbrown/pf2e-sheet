@@ -66,6 +66,8 @@
             <li>Added support for <b>Conditional Modifiers</b> to attributes</li>
             <li>Fixed weapons not showing their extra damage</li>
             <li>Fixed a bug with custom operations that add conditional modifiers</li>
+            <li>Fixed companions incorrectly showing same modifiers as their owner</li>
+            <li>Added support for ability selections, which helps show companion specialization</li>
           </ul>
         </q-card-section>
         <q-card-section style="padding: 8px 16px">

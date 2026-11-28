@@ -428,7 +428,7 @@ export function applyMods(
 }
 
 export function getAttackMods(
-  character: PCharacter,
+  character: Character,
   weapon: Weapon,
 ): AttributeEntry {
   let score: Score = Score.Strength;

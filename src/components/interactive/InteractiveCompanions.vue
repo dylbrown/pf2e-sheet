@@ -72,16 +72,20 @@
                 Attribute.Will,
               ]" :key="attr">
                 <span>
-                  <ClickableAttribute :attribute="attr" :character="character" noBuffTint />
+                  <ClickableAttribute :attribute="attr" :character="companion" noBuffTint />
                 </span>
-                <span class="rounded numBox">{{ Util.signed(character.attributes[attr].total) }}</span>
+                <span class="rounded numBox">
+                  <ClickableAttributeValue :attribute="attr" :character="companion" />
+                </span>
               </template>
             </div>
             <div class="companion-skills" v-if="!isFamiliar(companion)">
               <template v-for="skill of companion.starfinder ? sfSkills : skills">
                 <template v-if="companion.attributes[skill].proficiency != Proficiency.Untrained">
                   <span>{{ Attribute[skill] }}</span>
-                  <span class="numBox rounded">{{ Util.signed(companion.attributes[skill].total) }}</span>
+                  <span class="numBox rounded">
+                    <ClickableAttributeValue :attribute="skill" :character="companion" />
+                  </span>
                 </template>
               </template>
             </div>
@@ -132,6 +136,7 @@ import ClickableTrait from './clickable/ClickableTrait.vue';
 import InteractiveHealth from './InteractiveHealth.vue';
 import LinePart from '@/components/LinePart.vue';
 import { ref, watch, capitalize } from 'vue';
+import ClickableAttributeValue from './clickable/ClickableAttributeValue.vue';
 
 const { character } = defineProps<{
   character: PCharacter;

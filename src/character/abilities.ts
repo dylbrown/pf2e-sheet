@@ -24,10 +24,15 @@ export default class Abilities extends Array<Ability> {
     context: CharacterContext,
   ) {
     const type: { [id: number]: AbilityType } = {};
+    const selected: { [id: string]: string } = {};
     for (const [key, value] of Object.entries(selections)) {
-      const id = value as number;
       if (key.startsWith('ancestry-section')) {
+        const id = value as number;
         type[id] = AbilityType.AncestryFeat;
+      }
+      if (key.startsWith('ability-')) {
+        const i = key.lastIndexOf('_');
+        selected[key.substring(i + 1)] = value as string;
       }
     }
     feats_features.otherFeats.forEach((feature: any) =>
@@ -35,6 +40,7 @@ export default class Abilities extends Array<Ability> {
         feature,
         type[feature.id] ?? AbilityType.ClassFeature,
         context,
+        selected,
       ),
     );
     feats_features.ancestryFeats.forEach((feature: any) =>
@@ -57,7 +63,12 @@ export default class Abilities extends Array<Ability> {
     );
     this.sort((a, b) => b.level - a.level);
   }
-  loadFeat(feature: any, type: AbilityType, context: CharacterContext) {
+  loadFeat(
+    feature: any,
+    type: AbilityType,
+    context: CharacterContext,
+    selected?: { [id: string]: string },
+  ) {
     const feat = new Ability(
       feature.name ?? '',
       feature.id ?? -1,
@@ -88,8 +99,10 @@ export default class Abilities extends Array<Ability> {
     if (
       feat.description.match(/You gain your \w+('|&#39;)s [\w ]+<\/p>$/gi) ||
       MANUAL_EXCLUSIONS.some((e) => feat.name.startsWith(e))
-    )
+    ) {
       exclude++;
+    }
+    const goodSelections = [];
     for (const entry of feature.operations ?? []) {
       if (
         ['ABILITY_BLOCK', 'SPELL'].includes(entry?.data?.optionType) ||
@@ -111,6 +124,32 @@ export default class Abilities extends Array<Ability> {
       ) {
         exclude -= feature.operations.length;
       }
+      if (
+        entry.type == 'select' &&
+        entry.data.modeType == 'PREDEFINED' &&
+        selected &&
+        selected[entry.id]
+      ) {
+        for (const option of entry.data.optionsPredefined) {
+          if (option.id == selected[entry.id]) {
+            const selection = new Ability(
+              option.title ?? '',
+              -1,
+              -1,
+              AbilityType.OtherFeat,
+              false,
+              Source.None,
+              [],
+              option.description,
+              feat.rarity,
+              context,
+            );
+            exclude++;
+            goodSelections.push(selection);
+            break;
+          }
+        }
+      }
     }
     const substringExceptions = ['In addition', 'Enhancement'];
     if (
@@ -120,6 +159,8 @@ export default class Abilities extends Array<Ability> {
     )
       this.excluded.push(feat);
     else this.push(feat);
+
+    this.push(...goodSelections);
   }
 
   /* eslint-disable @typescript-eslint/no-explicit-any */
